@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClearLedger</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="toolbar">
+    <h1><img class="app-logo" src="logo.png" alt="ClearLedger"></h1>
+    <div>
+      <button type="button" id="save-draft">Save draft</button>
+      <button type="button" id="new-invoice">New invoice</button>
+      <button type="button" id="duplicate" hidden>Duplicate</button>
+      <button type="button" id="email">Email to client</button>
+      <button type="button" id="print" class="primary">Print / Save as PDF</button>
+    </div>
+  </header>
+
+  <div class="layout">
+  <nav id="menu" aria-label="Menu"></nav>
+
+  <div class="content">
+  <div id="notices" aria-live="polite"></div>
+  <main>
+    <p id="print-blocked">This invoice is missing details, so it was not printed. Go back and use Print / Save as PDF to see what is needed.</p>
+    <form id="editor" autocomplete="off">
+      <div id="lock-note" class="notice" hidden></div>
+      <fieldset>
+        <legend>Invoice details</legend>
+        <div class="grid">
+          <label>Invoice number <input data-field="number"><small id="number-warning" role="alert" hidden></small></label>
+          <label>Currency
+            <select data-field="currency"></select>
+          </label>
+          <label>Invoice date <input type="date" data-field="date"></label>
+          <label>Due date <input type="date" data-field="dueDate"><small id="due-warning" role="alert" hidden></small></label>
+          <label class="wide">PO number (optional) <input data-field="po"></label>
+          <label class="wide">Status
+            <select id="status">
+              <option value="">Not saved yet</option>
+              <option value="draft">Draft</option>
+              <option value="unpaid">Unpaid</option>
+              <option value="paid">Paid</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>My Business (from)</legend>
+        <label class="picker">Saved businesses <select id="seller-select"></select></label>
+        <div class="grid">
+          <label class="wide">Business or your name <input data-field="seller.name"></label>
+          <label class="wide">Address <textarea rows="2" data-field="seller.address"></textarea></label>
+          <label>Email <input type="email" data-field="seller.email"></label>
+          <label>Phone <input type="tel" data-field="seller.phone"></label>
+          <label class="wide">Your tax ID (optional) <input data-field="seller.taxId"></label>
+        </div>
+        <div class="actions">
+          <button type="button" id="logo-remove">Remove logo from invoice</button>
+        </div>
+        <div class="actions">
+          <button type="button" id="seller-save"></button>
+        </div>
+        <div class="clear-row"><button type="button" data-clear="seller">Clear my business</button></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Client (bill to)</legend>
+        <label class="picker">Saved clients <select id="buyer-select"></select></label>
+        <div class="grid">
+          <label class="wide">Company or client name <input data-field="buyer.name"></label>
+          <label class="wide">Address <textarea rows="2" data-field="buyer.address"></textarea></label>
+          <label>Email <input type="email" data-field="buyer.email"></label>
+          <label>Phone <input type="tel" data-field="buyer.phone"></label>
+        </div>
+        <div class="actions">
+          <button type="button" id="buyer-save"></button>
+        </div>
+        <div class="clear-row"><button type="button" data-clear="buyer">Clear client</button></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Items and services</legend>
+        <div id="items"></div>
+        <div class="actions">
+          <button type="button" id="add-item">+ Add item</button>
+          <select id="item-select" aria-label="Add a saved item"></select>
+        </div>
+        <div class="grid adjustments">
+          <label>Discount (%) <input type="number" min="0" max="100" step="any" data-field="discount"></label>
+          <label>Tax (%) <input type="number" min="0" step="any" data-field="tax"></label>
+        </div>
+        <p class="error" id="amount-warning" role="alert" hidden></p>
+        <div class="clear-row"><button type="button" data-clear="items">Clear items</button></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Payment options</legend>
+        <label class="check">
+          <input type="checkbox" data-field="showPayments">
+          Include payment options on the invoice
+        </label>
+        <div id="payments"></div>
+        <div class="clear-row"><button type="button" data-clear="payments">Clear payment options</button></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Notes</legend>
+        <label>Notes or terms <textarea rows="3" data-field="notes"></textarea></label>
+        <div class="clear-row"><button type="button" data-clear="notes">Clear notes</button></div>
+      </fieldset>
+    </form>
+
+    <section id="preview" aria-label="Invoice preview"></section>
+  </main>
+
+  <section id="page" hidden></section>
+  </div>
+  </div>
+  <input type="file" id="restore-file" accept=".json,application/json" hidden>
+
+  <script src="desktop.js"></script>
+  <script src="import.js"></script>
+  <script src="stats.js"></script>
+  <script src="pdf.js"></script>
+  <script src="email.js"></script>
+  <script src="credit.js"></script>
+  <script src="extras.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

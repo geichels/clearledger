@@ -1,0 +1,48 @@
+{
+  "name": "clearledger",
+  "productName": "ClearLedger",
+  "version": "1.0.0",
+  "description": "Create invoices and track what has been paid",
+  "author": "ClearLedger",
+  "private": true,
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win",
+    "release": "electron-builder --win --publish always"
+  },
+  "build": {
+    "appId": "com.clearledger.app",
+    "productName": "ClearLedger",
+    "files": [
+      "index.html",
+      "styles.css",
+      "*.js",
+      "logo.png",
+      "favicon.png",
+      "desktop/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "desktop/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": {
+      "provider": "github",
+      "releaseType": "draft"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
+}

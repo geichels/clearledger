@@ -1,0 +1,11 @@
+node_modules/
+dist/
+
+# Never upload real records: they contain client and payment details.
+clearledger-data*.json
+clearledger-*.json
+invoice-backup-*.json
+clearledger-invoices-*.csv
+*.eml
+*.pdf
+.env
