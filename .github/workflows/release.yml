@@ -19,6 +19,12 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # Made before the upload, or files uploaded at the same moment can each create their own draft.
+      - name: Create the draft release
+        shell: bash
+        run: gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "${GITHUB_REF_NAME#v}" --notes ""
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm run release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
