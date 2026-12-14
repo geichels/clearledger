@@ -1,22 +1,18 @@
 # ClearLedger
 
-Create invoices and track what has been paid. A Windows desktop app.
+Create invoices and track what has been paid.
 
-## Install
+## How to install
 
-Download the latest `ClearLedger Setup` file from the **Releases** page and run it.
-The installer is not signed, so Windows may say it "protected your PC". Click
-**More info**, then **Run anyway**.
+You need a 64-bit Windows computer.
 
-ClearLedger checks for new versions itself and offers to install them.
+1. Open the [latest release](https://github.com/geichels/clearledger/releases/latest).
+2. Under **Assets**, download the file that starts with `ClearLedger-Setup` and ends in `.exe`.
+3. Open the downloaded file.
+4. If Windows says it "protected your PC", click **More info**, then **Run anyway**.
+   This appears because the installer is not signed.
+5. Follow the steps in the installer.
+6. Open **ClearLedger** from your desktop or the Start menu.
 
-Your records stay on your own computer, in `Documents\ClearLedger`.
-
-## Releasing an update
-
-1. Make and test your changes (`npm start` runs the app).
-2. Commit them: `git add -A` then `git commit -m "What changed"`.
-3. `npm version patch` (use `minor` for new features). This raises the version number.
-4. `git push --follow-tags`
-5. Wait for the **Release** workflow on GitHub to finish, then open **Releases**,
-   check the draft and click **Publish release**.
+ClearLedger offers to install new versions when they are released. Your records stay
+on your computer, in the `ClearLedger` folder inside `Documents`.
